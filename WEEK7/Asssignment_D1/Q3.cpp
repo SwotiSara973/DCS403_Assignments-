@@ -1,75 +1,34 @@
-#include <iostream>
-using namespace std;
+// 3. Linear Queue - Only Dequeue focus (needs front & rear)
+#include <stdio.h>
+#define SIZE 6
 
-#define SIZE 5   // Maximum queue size
+int queue[SIZE] = {10, 20, 30, 40, 50, 60};
+int front = 0;
+int rear = 5;
 
-class LinearQueue {
-    int arr[SIZE];
-    int front, rear;
-
-public:
-    // Constructor
-    LinearQueue() {
-        front = -1;
-        rear = -1;
+void dequeue() {
+    if (front > rear) {
+        printf("Queue is Empty!\n");
+        return;
     }
-
-    // Enqueue (to add some elements first for testing)
-    void enqueue(int value) {
-        if (rear == SIZE - 1) {
-            cout << "Queue is Full!\n";
-            return;
-        }
-
-        if (front == -1)
-            front = 0;
-
-        arr[++rear] = value;
-    }
-
-    // ✅ Dequeue operation
-    void dequeue() {
-
-        // Check if queue is empty
-        if (front == -1 || front > rear) {
-            cout << "Queue is Empty! Cannot delete.\n";
-            return;
-        }
-
-        cout << "Deleted element: " << arr[front] << endl;
-
-        front++;   // Move front forward
-
-        display(); // Show updated queue
-    }
-
-    // Display queue
-    void display() {
-        if (front == -1 || front > rear) {
-            cout << "Queue is Empty!\n";
-            return;
-        }
-
-        cout << "Updated Queue: ";
+    printf("Dequeued: %d\n", queue[front]);
+    front++;
+    
+    printf("Remaining queue: ");
+    if (front > rear) printf("Empty");
+    else {
         for (int i = front; i <= rear; i++)
-            cout << arr[i] << " ";
-        cout << endl;
+            printf("%d ", queue[i]);
     }
-};
+    printf("\n");
+}
 
 int main() {
-    LinearQueue q;
-
-    // Insert sample values for testing
-    q.enqueue(10);
-    q.enqueue(20);
-    q.enqueue(30);
-
-    cout << "Before Dequeue:\n";
-    q.display();
-
-    cout << "\nPerforming Dequeue...\n";
-    q.dequeue();
-
+    dequeue();
+    dequeue();
+    dequeue();
+    dequeue();
+    dequeue();
+    dequeue();      // empty case
     return 0;
 }

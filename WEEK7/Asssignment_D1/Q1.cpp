@@ -1,102 +1,81 @@
-#include <iostream>
-using namespace std;
+// 1. Linear Queue - Creation + All Basic Operations
+#include <stdio.h>
+#define SIZE 5
 
-// ================= Linear Queue Implementation =================
+int queue[SIZE];
+int front = -1;
+int rear = -1;
 
-class LinearQueue {
-    int front, rear;   // Track front and rear positions
-    int size;          // Maximum size of the queue
-    int *arr;          // Dynamic array for queue
+void enqueue(int value) {
+    if (rear == SIZE - 1) {
+        printf("Queue is Full! Cannot enqueue %d\n", value);
+        return;
+    }
+    if (front == -1) front = 0;           // first element
+    rear++;
+    queue[rear] = value;
+    printf("Enqueued: %d\n", value);
+}
 
-public:
-    // Constructor → initialize queue
-    LinearQueue(int s) {
-        size = s;
-        arr = new int[size];
+void dequeue() {
+    if (front == -1 || front > rear) {
+        printf("Queue is Empty! Cannot dequeue.\n");
+        return;
+    }
+    printf("Dequeued: %d\n", queue[front]);
+    front++;
+    if (front > rear) {   // queue became empty
         front = -1;
         rear = -1;
     }
+}
 
-    // Check if queue is empty
-    bool isEmpty() {
-        return front == -1 || front > rear;
+void display() {
+    if (front == -1) {
+        printf("Queue is Empty!\n");
+        return;
     }
-
-    // Check if queue is full
-    bool isFull() {
-        return rear == size - 1;
+    printf("Queue (front to rear): ");
+    for (int i = front; i <= rear; i++) {
+        printf("%d ", queue[i]);
     }
+    printf("\n");
+}
 
-    // Enqueue operation → insert element at rear
-    void enqueue(int value) {
-        if (isFull()) {
-            cout << "Queue is Full! Cannot insert " << value << endl;
-            return;
-        }
-        if (front == -1)  // First element being inserted
-            front = 0;
-
-        rear++;           // Move rear forward
-        arr[rear] = value;
-        cout << value << " inserted into the queue.\n";
+int peek() {
+    if (front == -1) {
+        printf("Queue is Empty! No front element.\n");
+        return -1;
     }
+    return queue[front];
+}
 
-    // Dequeue operation → remove element from front
-    void dequeue() {
-        if (isEmpty()) {
-            cout << "Queue is Empty! Cannot remove element.\n";
-            return;
-        }
-        cout << "Deleted element: " << arr[front] << endl;
-        front++;  // Move front forward
-    }
+int isFull() {
+    return (rear == SIZE - 1);
+}
 
-    // Display all elements from front to rear
-    void display() {
-        if (isEmpty()) {
-            cout << "Queue is Empty!\n";
-            return;
-        }
-        cout << "Queue elements: ";
-        for (int i = front; i <= rear; i++)
-            cout << arr[i] << " ";
-        cout << endl;
-    }
-};
-
-// ================= Main Function =================
+int isEmpty() {
+    return (front == -1);
+}
 
 int main() {
-    int size, choice, value;
-
-    cout << "Enter size of linear queue: ";
-    cin >> size;
-
-    LinearQueue q(size);
-
-    while (true) {
-        cout << "\n1. Enqueue\n2. Dequeue\n3. Display\n4. Exit\n";
-        cout << "Enter your choice: ";
-        cin >> choice;
-
-        switch (choice) {
-            case 1:
-                cout << "Enter value to insert: ";
-                cin >> value;
-                q.enqueue(value);
-                break;
-            case 2:
-                q.dequeue();
-                break;
-            case 3:
-                q.display();
-                break;
-            case 4:
-                exit(0);
-            default:
-                cout << "Invalid choice!\n";
-        }
-    }
-
+    printf("=== Linear Queue Demo ===\n");
+    
+    enqueue(10); display();
+    enqueue(20); display();
+    enqueue(30); display();
+    
+    printf("Front element: %d\n", peek());
+    
+    dequeue(); display();
+    dequeue(); display();
+    
+    enqueue(40); display();
+    enqueue(50); display();
+    enqueue(60);    // should show full
+    
+    printf("Is Full? %d\n", isFull());
+    printf("Is Empty? %d\n", isEmpty());
+    
     return 0;
 }
