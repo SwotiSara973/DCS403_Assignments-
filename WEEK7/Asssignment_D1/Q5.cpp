@@ -1,72 +1,24 @@
-#include <iostream>
-using namespace std;
+// 5. Linear Queue - Display / Traversal
+#include <stdio.h>
+#define SIZE 7
 
-#define SIZE 5
+int queue[SIZE] = {5, 8, 12, 3, 9, 0, 15};
+int front = 2;
+int rear = 6;
 
-class LinearQueue {
-    int arr[SIZE];
-    int front, rear;
-
-public:
-    LinearQueue() {
-        front = -1;
-        rear = -1;
+void display() {
+    if (front > rear) {
+        printf("Queue is Empty!\n");
+        return;
     }
-
-    // Enqueue operation (for testing)
-    void enqueue(int value) {
-        if (rear == SIZE - 1) {
-            cout << "Queue is Full!\n";
-            return;
-        }
-
-        if (front == -1)
-            front = 0;
-
-        arr[++rear] = value;
+    printf("Queue elements (front → rear): ");
+    for (int i = front; i <= rear; i++) {
+        printf("%d ", queue[i]);
     }
-
-    // Display / Traversal
-    void display() {
-        if (front == -1 || front > rear) {
-            cout << "Queue is Empty!\n";
-            return;
-        }
-
-        cout << "Queue elements: ";
-
-        for (int i = front; i <= rear; i++)
-            cout << arr[i] << " ";
-
-        cout << endl;
-    }
-};
+    printf("\n");
+}
 
 int main() {
-    LinearQueue q;
-    int choice, value;
-
-    while (true) {
-        cout << "\n1. Enqueue\n2. Display\n3. Exit\n";
-        cout << "Enter choice: ";
-        cin >> choice;
-
-        switch (choice) {
-        case 1:
-            cout << "Enter value: ";
-            cin >> value;
-            q.enqueue(value);
-            break;
-
-        case 2:
-            q.display();
-            break;
-
-        case 3:
-            return 0;
-
-        default:
-            cout << "Invalid choice!\n";
-        }
-    }
+    display();
+    return 0;
 }

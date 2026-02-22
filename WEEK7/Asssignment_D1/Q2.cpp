@@ -1,64 +1,31 @@
-#include <iostream>
-using namespace std;
+// 2. Linear Queue - Only Enqueue focus
+#include <stdio.h>
+#define SIZE 5
 
-#define SIZE 5   // Maximum queue size
+int queue[SIZE];
+int rear = -1;
 
-class LinearQueue {
-    int arr[SIZE];
-    int front, rear;
-
-public:
-    // Constructor
-    LinearQueue() {
-        front = -1;
-        rear = -1;
+void enqueue(int value) {
+    if (rear == SIZE - 1) {
+        printf("Queue Overflow! Cannot insert %d\n", value);
+        return;
     }
-
-    // Enqueue operation
-    void enqueue(int value) {
-
-        // Check if queue is full
-        if (rear == SIZE - 1) {
-            cout << "Queue is Full! Cannot insert " << value << endl;
-            return;
-        }
-
-        // If first element
-        if (front == -1) {
-            front = 0;
-        }
-
-        rear++;                 // Move rear forward
-        arr[rear] = value;      // Insert value
-
-        cout << value << " inserted into the queue.\n";
-
-        display();              // Display updated queue
-    }
-
-    // Display queue
-    void display() {
-        if (front == -1 || front > rear) {
-            cout << "Queue is Empty!\n";
-            return;
-        }
-
-        cout << "Updated Queue: ";
-        for (int i = front; i <= rear; i++) {
-            cout << arr[i] << " ";
-        }
-        cout << endl;
-    }
-};
+    rear++;
+    queue[rear] = value;
+    printf("Enqueued %d | ", value);
+    
+    printf("Queue now: ");
+    for (int i = 0; i <= rear; i++)
+        printf("%d ", queue[i]);
+    printf("\n");
+}
 
 int main() {
-    LinearQueue q;
-    int value;
-
-    cout << "Enter value to insert: ";
-    cin >> value;
-
-    q.enqueue(value);
-
+    enqueue(100);
+    enqueue(200);
+    enqueue(300);
+    enqueue(400);
+    enqueue(500);
+    enqueue(600);   // overflow
     return 0;
 }

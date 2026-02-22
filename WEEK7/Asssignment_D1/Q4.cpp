@@ -1,85 +1,27 @@
-#include <iostream>
-using namespace std;
-
+// 4. Linear Queue - Peek / Front Element
+#include <stdio.h>
 #define SIZE 5
 
-class LinearQueue {
-    int arr[SIZE];
-    int front, rear;
+int queue[SIZE] = {77, 22, 44, 11, 99};
+int front = 0;
+int rear = 4;
 
-public:
-    LinearQueue() {
-        front = -1;
-        rear = -1;
+int peek() {
+    if (front > rear) {
+        printf("Queue is Empty!\n");
+        return -999;
     }
-
-    // Enqueue (for testing queue)
-    void enqueue(int value) {
-        if (rear == SIZE - 1) {
-            cout << "Queue is Full!\n";
-            return;
-        }
-
-        if (front == -1)
-            front = 0;
-
-        arr[++rear] = value;
-        cout << value << " inserted.\n";
-    }
-
-    // Peek operation → show front element
-    void peek() {
-        if (front == -1 || front > rear) {
-            cout << "Queue is Empty!\n";
-            return;
-        }
-
-        cout << "Front element is: " << arr[front] << endl;
-    }
-
-    // Display queue
-    void display() {
-        if (front == -1 || front > rear) {
-            cout << "Queue is Empty!\n";
-            return;
-        }
-
-        cout << "Queue: ";
-        for (int i = front; i <= rear; i++)
-            cout << arr[i] << " ";
-        cout << endl;
-    }
-};
+    return queue[front];
+}
 
 int main() {
-    LinearQueue q;
-    int choice, value;
-
-    while (true) {
-        cout << "\n1. Enqueue\n2. Peek\n3. Display\n4. Exit\n";
-        cout << "Enter choice: ";
-        cin >> choice;
-
-        switch (choice) {
-        case 1:
-            cout << "Enter value: ";
-            cin >> value;
-            q.enqueue(value);
-            break;
-
-        case 2:
-            q.peek();
-            break;
-
-        case 3:
-            q.display();
-            break;
-
-        case 4:
-            return 0;
-
-        default:
-            cout << "Invalid choice!\n";
-        }
-    }
+    printf("Front element (peek): %d\n", peek());
+    
+    // simulate some operations
+    front++;
+    printf("After one dequeue - Front now: %d\n", peek());
+    
+    front = rear + 1;   // make empty
+    peek();
+    return 0;
 }
